@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" class="type-cm layout-sf paper-white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Training Vision-Language Models for Mail Ballot Signature Verification</title>
+<meta name="description" content="Lightly post-trained open-weight vision-language models check mail ballot signatures more accurately than frontier proprietary models, and explain every verdict.">
+<link rel="preload" href="static/fonts/cmu/cmunrm.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="static/essay.css">
+<script>try { var t = localStorage.getItem('theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="contents" aria-label="Contents">
+  <a href="#problem">Problem</a>
+  <a href="#setup">Pipeline</a>
+  <a href="#results">Results</a>
+  <a href="#reasoning">Reasoning</a>
+  <a href="#takeaways">Takeaways</a>
+  <a class="code" href="https://github.com/SanzharBissenali/ballot-signature-vlm">Code</a>
+  <button class="theme" type="button">dark</button>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <h1>Post-Training Vision-Language Models for Mail Ballot Signature Verification</h1>
+    <p class="authors"><a href="https://bissenali.com">Sanzhar Bissenali</a><a href="https://rayhanzirvi.com">Rayhan Zirvi</a></p>
+    <p class="affil">Caltech, PS101 Final Project</p>
+    <p class="links"><a href="https://github.com/SanzharBissenali/ballot-signature-vlm">Code</a></p>
+  </header>
+
+  <div class="tldr">
+    <h4>TL;DR</h4>
+    <ul>
+      <li>Lightly fine-tuned open-weight vision LLMs are better than Claude Haiku 5.5 and GPT-6 Luna at signature verification.</li>
+      <li>With reinforcement learning (RL), the model writes a short reasoning trace for every verdict, going beyond binary classification.</li>
+      <li>We show that fine-tuned Inkling 2 Mini can save human time and money in comparison to current signature verification techniques.</li>
+    </ul>
+  </div>
+
+  <figure class="example">
+    <div class="tabs" role="tablist" aria-label="Example">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="ex-forged" id="tab-forged">Forged pair</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="ex-genuine" id="tab-genuine">Genuine pair</button>
+    </div>
+    <div class="panel" id="ex-forged" role="tabpanel" aria-labelledby="tab-forged">
+      <div class="pair-row">
+        <div><div class="sig"><img src="static/img/w5_ref_b.png" alt="Reference signature on file"></div><div class="sig-cap">reference signature</div></div>
+        <div><div class="sig"><img src="static/img/w5_forged.png" alt="Signature on the ballot, a forgery"></div><div class="sig-cap">ballot signature (truth: forged)</div></div>
+      </div>
+      <p class="chips"><span class="chip no">Claude Haiku 5.5: genuine ✗</span><span class="chip no">GPT-6 Luna: genuine ✗</span><span class="chip yes">Ours: forged ✓</span></p>
+      <p class="quote">“The first signature displays a fluid, connected ‘H’ and ‘J’ with consistent slant and pressure, while the second shows a more rigid, disjointed ‘H’ and ‘J’ with exaggerated loops and uneven stroke weight.”</p>
+    </div>
+    <div class="panel" id="ex-genuine" role="tabpanel" aria-labelledby="tab-genuine" hidden>
+      <div class="pair-row">
+        <div><div class="sig"><img src="static/img/w5_ref_a.png" alt="Reference signature on file"></div><div class="sig-cap">reference signature</div></div>
+        <div><div class="sig"><img src="static/img/w5_genuine.png" alt="Signature on the ballot, genuine"></div><div class="sig-cap">ballot signature (truth: genuine)</div></div>
+      </div>
+      <p class="chips"><span class="chip no">Claude Haiku 5.5: forged ✗</span><span class="chip no">GPT-6 Luna: forged ✗</span><span class="chip yes">Ours: genuine ✓</span></p>
+      <p class="quote">“The two signatures are visually identical in stroke flow, slant, and letter formation — both display a consistent cursive ‘K’ with a looping ‘y’ and a sweeping final stroke.”</p>
+    </div>
+    <figcaption>CEDAR test set data point, never seen in training. Ours = Qwen3.5-9B after SFT and RL.</figcaption>
+  </figure>
+
+  <p class="lead">In this post, we show that small open-weight vision-language models can be lightly post-trained to check mail ballot signatures more accurately than frontier proprietary models. We start with <a href="#problem">why signature checks are slow and costly</a> and explain <a href="#setup">our pipeline</a>: supervised fine-tuning (SFT), followed by reinforcement learning (RL), and testing on held-out data, including our own classmates' signatures. We then show that SFT puts open models <a href="#results">ahead of Claude and GPT</a>, ask how much of the <a href="#workload">human review workload</a> such a model could take on, and use RL to make it <a href="#reasoning">explain every verdict in plain words</a>.</p>
+
+  <!-- the problem + our pipeline -->
+  <section id="problem">
+    <h2>Why signature checks are slow and costly</h2>
+    <p>When a mail ballot arrives, staff compare the envelope signature with the one in the database. Even though current systems use ML models to verify signatures, the vast majority of signatures are still checked by humans.</p>
+    <div class="bars">
+      <div class="bar-row"><div class="who">Clark County, NV<small>2020</small></div><div class="bar"><span class="m" style="width:30%">30%</span><span class="h" style="width:70%">70% to people</span></div></div>
+      <div class="bar-row"><div class="who">Clark County, NV<small>typical year</small></div><div class="bar"><span class="m" style="width:22.5%">20–25%</span><span class="h" style="width:77.5%">75–80% to people</span></div></div>
+      <div class="bar-row"><div class="who">Denver, CO<small>2020</small></div><div class="bar"><span class="m" style="width:20%">20%</span><span class="h" style="width:80%">80% to people</span></div></div>
+      <div class="bar-row"><div class="who">Douglas, CO<small>2020</small></div><div class="bar"><span class="m" style="width:40%">40%</span><span class="h" style="width:60%">60% to people</span></div></div>
+      <div class="bar-row"><div class="who">Larimer, CO<small>2020</small></div><div class="bar"><span class="m" style="width:50%">50%</span><span class="h" style="width:50%">50% to people</span></div></div>
+      <div class="bar-legend"><span><i class="m"></i>accepted by the machine</span><span><i class="h"></i>checked by a person</span></div>
+    </div>
+    <p class="sources">Sources: <a href="https://gigafact.org/fact-briefs/did-clark-county-nevada-use-a-defective-signature-matching-computer-system-in-the-2020-election">Gigafact</a> (Clark 2020), <a href="https://www.reviewjournal.com/news/politics-and-government/nevada/how-many-mail-ballots-make-it-through-the-signature-verification-machine-2869661/">Las Vegas Review-Journal</a> (Clark, typical), <a href="https://news.yahoo.com/bleary-eyed-u-election-officials-110708407.html">Reuters, Sept. 2020</a> (Colorado).</p>
+  </section>
+
+  <section id="setup">
+    <h2>Our Pipeline</h2>
+    <p>The model sees two signatures: one from the database (ground truth) and one from the mail ballot. During SFT, the model learns to give the probability that the ballot signature is genuine; during RL, it learns to write a reasoning trace supporting its choice.</p>
+    <div class="pipe">
+      <div class="step"><h5>1 · SFT</h5><p>Supervised fine-tuning on labelled pairs from 30 CEDAR writers (LoRA).</p></div>
+      <div class="step"><h5>2 · RL</h5><p>Reinforcement learning (GRPO) on 30 SigComp writers: reward a correct verdict after a written comparison.</p></div>
+      <div class="step"><h5>3 · Test</h5><p>Signatures never seen in training: 15 CEDAR writers, 16 SigComp writers, and 26 classmates.</p></div>
+    </div>
+    <p class="sources">Models: Qwen3.5 (2B, 4B, 9B) and Inkling 2 Mini, trained on one NVIDIA DGX Spark. Baselines: Claude Haiku 5.5 and GPT-6 Luna.</p>
+  </section>
+
+  <!-- results + workload -->
+  <section id="results">
+    <h2>Fine-tuning puts open models ahead of Claude and GPT</h2>
+    <p>Zero-shot open models are close to guessing. After fine-tuning on 30 CEDAR writers, every one of them beats Claude Haiku 5.5 and GPT-6 Luna on the held-out set, and the best one, Inkling 2 Mini, stays ahead on a different distribution of signatures (SigComp, Dutch writers) and on our classmates' signatures.</p>
+    <figure class="chart-fig">
+      <div class="chart-tabs" data-chart="results"><button aria-pressed="true" data-set="cedar">CEDAR test</button><button aria-pressed="false" data-set="sigcomp">SigComp 2011</button><button aria-pressed="false" data-set="class">Our classmates</button></div>
+      <div id="chart-results"></div>
+      <p class="chart-note" id="chart-results-note"></p>
+    </figure>
+
+    <h3 id="workload">How much human review could it take on?</h3>
+    <p>Suppose a county lets the model approve a signature only when it is confident, and sends everything else to a person. Below, you can play this “game” by choosing the confidence threshold and seeing how many signatures would go to humans.</p>
+    <figure class="chart-fig">
+      <div class="chart-tabs" data-chart="workload"><button aria-pressed="true" data-set="cedar">CEDAR test</button><button aria-pressed="false" data-set="class">Our classmates</button></div>
+      <div class="slider-row"><label for="workload-range">Forgeries let through</label><input id="workload-range" type="range" min="0" max="20" step="0.5" value="1"><output id="workload-out">1%</output></div>
+      <div id="chart-workload"></div>
+      <p class="chart-note" id="chart-workload-note"></p>
+    </figure>
+  </section>
+
+  <!-- reasoning -->
+  <section id="reasoning">
+    <h2>Explaining every verdict</h2>
+    <p>Fine-tuning teaches the model to give a binary verdict. When we ask the fine-tuned model to <b>explain</b> its choice, in about 50% of its answers, it skips writing the reasoning trace and just outputs the final “Answer: forged” or “Answer: genuine”. So we add a second stage, reinforcement learning (GRPO), on 30 new writers: the model writes several answers to each pair, and answers that reach the correct verdict after a written comparison are rewarded. After RL, the model writes a comparison before every verdict, with no loss in accuracy.</p>
+    <figure class="demo" id="demo-ba">
+      <div class="demo-top"><div class="chart-tabs" role="group" aria-label="Example"><button aria-pressed="true" data-ex="forged">Forged pair</button><button aria-pressed="false" data-ex="genuine">Genuine pair</button></div><button class="replay" type="button">replay</button></div>
+      <div class="pair-mini"><div><div class="sig"><img class="i-ref" alt="Reference signature on file"></div><div class="sig-cap">reference on file</div></div><div><div class="sig"><img class="i-q" alt="Signature on the ballot"></div><div class="sig-cap">signature on the ballot</div></div></div>
+      <div class="ba">
+        <div class="col sft"><h5>Fine-tuned only</h5><div class="out out-sft"></div><div class="out-line v-sft"></div></div>
+        <div class="col rl"><h5>Fine-tuned + RL</h5><div class="out out-rl"></div><div class="out-line v-rl"></div></div>
+      </div>
+      <figcaption>Both Qwen3.5-2B, trained on the same writers, asked the same question.</figcaption>
+    </figure>
+  </section>
+
+  <!-- takeaways -->
+  <section id="takeaways">
+    <h2>Takeaways</h2>
+    <ol class="takeaways-list">
+      <li><b>Light post-training beats frontier models.</b> Fine-tuned on 30 public writers, open models beat Claude Haiku 5.5 and GPT-6 Luna on held-out datasets: 0.979 vs 0.806 AUC on CEDAR, 0.905 vs 0.763 on SigComp, 0.898 vs 0.735 on our classmates.</li>
+      <li><b>It runs locally.</b> Our models were trained and run on one desktop machine, so ballot signatures never have to leave the election office.</li>
+      <li><b>RL makes it explain itself.</b> After reinforcement learning, every verdict comes with a written comparison a reviewer can check, at no cost in accuracy.</li>
+      <li><b>It could cut human review.</b> Letting 1% of forgeries through, the best model would send about a third of CEDAR signatures to a person, against 50–80% in counties today.</li>
+    </ol>
+    <blockquote class="limits">
+      <p><b>Limitations.</b> The test sets are small (15 CEDAR writers, 26 classmates), the workload numbers assume a cutoff tuned on the same signatures, and the written comparisons are not always true to the images.</p>
+    </blockquote>
+    <h3>Acknowledgements</h3>
+    <p class="ack">We thank our classmates in PS 101 for their signatures, and Professor Michael Alvarez for the compute (an NVIDIA DGX Spark) and for his feedback throughout the project. Datasets: CEDAR (University at Buffalo) and ICDAR SigComp 2011. AI use: the code base, literature research and this page were developed with Claude Code (Anthropic).</p>
+    <h3>Citation</h3>
+    <div class="citation-box"><button class="citation-copy" type="button">copy</button><pre id="bib">@misc{bissenali2026ballot,
+  title  = {Post-Training Vision-Language Models
+            for Mail Ballot Signature Verification},
+  author = {Bissenali, Sanzhar and Zirvi, Rayhan},
+  year   = {2026},
+  note   = {Caltech PS 101 final project}
+}</pre></div>
+  </section>
+
+  <footer>Sanzhar Bissenali and Rayhan Zirvi · Caltech PS 101, Fall 2026</footer>
+</main>
+
+<script src="static/data/results.js"></script>
+<script src="static/charts.js"></script>
+<script src="static/demo.js"></script>
+<script src="static/page.js"></script>
+</body>
+</html>

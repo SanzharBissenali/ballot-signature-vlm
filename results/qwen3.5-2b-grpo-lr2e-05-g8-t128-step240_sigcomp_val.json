@@ -1,0 +1,43 @@
+{
+ "tag": "qwen3.5-2b-grpo-lr2e-05-g8-t128-step240",
+ "split": "sigcomp_val",
+ "model": "Qwen/Qwen3.5-2B",
+ "adapter": "runs/qwen3.5-2b-grpo-lr2e-05-g8-t128/step240",
+ "reasoning": true,
+ "max_new": 128,
+ "mean_completion_tokens": 52.6,
+ "share_answered": 1.0,
+ "mean_answer_mass": 0.9997,
+ "seconds_per_pair": 5.949,
+ "n_pairs": 188,
+ "threshold": 0.5,
+ "accuracy": 0.7766,
+ "frr_valid_rejected": 0.2917,
+ "far_forgery_accepted": 0.1522,
+ "auc": 0.8649,
+ "eer": 0.2126,
+ "eer_threshold": 0.0052,
+ "pred_genuine_rate": 0.4362,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.6809,
+   0.8698
+  ],
+  "frr_valid_rejected": [
+   0.125,
+   0.4583
+  ],
+  "far_forgery_accepted": [
+   0.0455,
+   0.3183
+  ],
+  "auc": [
+   0.7798,
+   0.9412
+  ],
+  "eer": [
+   0.1198,
+   0.335
+  ]
+ }
+}

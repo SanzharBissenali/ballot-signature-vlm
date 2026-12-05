@@ -1,0 +1,27 @@
+{
+ "tag": "claude-haiku-5-5",
+ "split": "test",
+ "model": "claude-haiku-5-5",
+ "effort": "default",
+ "via": "claude-code-cli (subscription)",
+ "n_pairs": 360,
+ "threshold": 0.5,
+ "accuracy": 0.6444,
+ "frr_valid_rejected": 0.0667,
+ "far_forgery_accepted": 0.6444,
+ "auc": 0.8051,
+ "eer": 0.2861,
+ "eer_threshold": 0.63,
+ "pred_genuine_rate": 0.7889,
+ "at_val_eer_threshold": {
+  "n_pairs": 360,
+  "threshold": 0.6,
+  "accuracy": 0.7056,
+  "frr_valid_rejected": 0.1222,
+  "far_forgery_accepted": 0.4667,
+  "auc": 0.8051,
+  "eer": 0.2861,
+  "eer_threshold": 0.63,
+  "pred_genuine_rate": 0.6722
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "tag": "claude-haiku-5-5",
+ "split": "val",
+ "model": "claude-haiku-5-5",
+ "effort": "default",
+ "via": "claude-code-cli (subscription)",
+ "n_pairs": 120,
+ "threshold": 0.5,
+ "accuracy": 0.65,
+ "frr_valid_rejected": 0.2333,
+ "far_forgery_accepted": 0.4667,
+ "auc": 0.7686,
+ "eer": 0.3,
+ "eer_threshold": 0.6,
+ "pred_genuine_rate": 0.6167
+}

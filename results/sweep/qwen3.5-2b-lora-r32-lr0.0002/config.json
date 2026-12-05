@@ -1,0 +1,20 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "steps": 600,
+ "grad_accum": 8,
+ "lr": 0.0002,
+ "warmup": 20,
+ "rank": 32,
+ "alpha": null,
+ "dropout": 0.05,
+ "targets": "llm",
+ "pairs": "fresh",
+ "augment": true,
+ "limit": 0,
+ "eval_every": 50,
+ "save_every": 20,
+ "val_limit": 60,
+ "grad_checkpointing": false,
+ "seed": 0,
+ "out": null
+}

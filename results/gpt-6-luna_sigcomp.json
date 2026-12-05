@@ -1,0 +1,72 @@
+{
+ "tag": "gpt-6-luna",
+ "split": "sigcomp",
+ "model": "gpt-6-luna",
+ "effort": "default",
+ "image_detail": "high",
+ "via": "openai responses api",
+ "n_pairs": 1287,
+ "threshold": 0.5,
+ "accuracy": 0.5859,
+ "frr_valid_rejected": 0.0154,
+ "far_forgery_accepted": 0.8185,
+ "auc": 0.7633,
+ "eer": 0.3108,
+ "eer_threshold": 0.74,
+ "pred_genuine_rate": 0.9021,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.562,
+   0.6091
+  ],
+  "frr_valid_rejected": [
+   0.0046,
+   0.0262
+  ],
+  "far_forgery_accepted": [
+   0.776,
+   0.8581
+  ],
+  "auc": [
+   0.7289,
+   0.7996
+  ],
+  "eer": [
+   0.2772,
+   0.3431
+  ]
+ },
+ "at_val_eer_threshold": {
+  "n_pairs": 1287,
+  "threshold": 0.78,
+  "accuracy": 0.6573,
+  "frr_valid_rejected": 0.5401,
+  "far_forgery_accepted": 0.1424,
+  "auc": 0.7633,
+  "eer": 0.3108,
+  "eer_threshold": 0.74,
+  "pred_genuine_rate": 0.3023,
+  "ci95_writer_bootstrap": {
+   "accuracy": [
+    0.6235,
+    0.693
+   ],
+   "frr_valid_rejected": [
+    0.4691,
+    0.6096
+   ],
+   "far_forgery_accepted": [
+    0.0954,
+    0.1925
+   ],
+   "auc": [
+    0.7289,
+    0.7996
+   ],
+   "eer": [
+    0.2772,
+    0.3431
+   ]
+  }
+ }
+}

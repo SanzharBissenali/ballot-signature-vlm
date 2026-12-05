@@ -1,0 +1,71 @@
+{
+ "tag": "claude-haiku-5-5",
+ "split": "class",
+ "model": "claude-haiku-5-5",
+ "effort": "default",
+ "via": "claude-code-cli (subscription)",
+ "n_pairs": 156,
+ "threshold": 0.5,
+ "accuracy": 0.6474,
+ "frr_valid_rejected": 0.3077,
+ "far_forgery_accepted": 0.375,
+ "auc": 0.6614,
+ "eer": 0.3462,
+ "eer_threshold": 0.58,
+ "pred_genuine_rate": 0.4808,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.5833,
+   0.7115
+  ],
+  "frr_valid_rejected": [
+   0.1731,
+   0.4615
+  ],
+  "far_forgery_accepted": [
+   0.2885,
+   0.4615
+  ],
+  "auc": [
+   0.5823,
+   0.738
+  ],
+  "eer": [
+   0.274,
+   0.4327
+  ]
+ },
+ "at_val_eer_threshold": {
+  "n_pairs": 156,
+  "threshold": 0.6,
+  "accuracy": 0.641,
+  "frr_valid_rejected": 0.4808,
+  "far_forgery_accepted": 0.2981,
+  "auc": 0.6614,
+  "eer": 0.3462,
+  "eer_threshold": 0.58,
+  "pred_genuine_rate": 0.3718,
+  "ci95_writer_bootstrap": {
+   "accuracy": [
+    0.5833,
+    0.7051
+   ],
+   "frr_valid_rejected": [
+    0.3269,
+    0.6346
+   ],
+   "far_forgery_accepted": [
+    0.2212,
+    0.3942
+   ],
+   "auc": [
+    0.5823,
+    0.738
+   ],
+   "eer": [
+    0.274,
+    0.4327
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+/data/
+*.rar
+__pycache__/
+*.pyc
+.DS_Store
+/runs/
+*.safetensors
+*.ckpt
+.venv/
+slides/node_modules/
+slides/package-lock.json
+slides/package.json
+.env
+logs/
+.tools/
+.cache/
+
+# never commit: data archives, secrets, logs, local tool state, class-only figures
+*.zip
+*.tar
+*.tar.gz
+.env.*
+*.log
+nohup.out
+.claude/
+slides/final_figs/lightning_*
+
+# never commit: data archives, secrets, logs, local tool state, class-only figures
+*.zip
+*.tar
+*.tar.gz
+.env.*
+*.log
+nohup.out
+.claude/
+slides/final_figs/lightning_*

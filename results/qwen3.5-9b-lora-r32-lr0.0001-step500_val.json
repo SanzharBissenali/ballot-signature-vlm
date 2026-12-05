@@ -1,0 +1,39 @@
+{
+ "tag": "qwen3.5-9b-lora-r32-lr0.0001-step500",
+ "split": "val",
+ "model": "Qwen/Qwen3.5-9B",
+ "adapter": "runs/qwen3.5-9b-lora-r32-lr0.0001/step500",
+ "mean_answer_mass": 0.9995,
+ "seconds_per_pair": 0.93,
+ "n_pairs": 240,
+ "threshold": 0.5,
+ "accuracy": 0.9,
+ "frr_valid_rejected": 0.1167,
+ "far_forgery_accepted": 0.0833,
+ "auc": 0.953,
+ "eer": 0.0917,
+ "eer_threshold": 0.148,
+ "pred_genuine_rate": 0.4833,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.8292,
+   0.9583
+  ],
+  "frr_valid_rejected": [
+   0.0167,
+   0.2417
+  ],
+  "far_forgery_accepted": [
+   0.0167,
+   0.175
+  ],
+  "auc": [
+   0.9153,
+   0.9881
+  ],
+  "eer": [
+   0.0375,
+   0.1625
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "step": 600,
+ "n_pairs": 60,
+ "threshold": 0.5,
+ "accuracy": 0.8,
+ "frr_valid_rejected": 0.0968,
+ "far_forgery_accepted": 0.3103,
+ "auc": 0.931,
+ "eer": 0.183,
+ "eer_threshold": 0.9669,
+ "pred_genuine_rate": 0.6167
+}

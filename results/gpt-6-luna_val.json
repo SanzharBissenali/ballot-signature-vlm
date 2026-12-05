@@ -1,0 +1,39 @@
+{
+ "tag": "gpt-6-luna",
+ "split": "val",
+ "model": "gpt-6-luna",
+ "effort": "default",
+ "image_detail": "high",
+ "via": "openai responses api",
+ "n_pairs": 240,
+ "threshold": 0.5,
+ "accuracy": 0.5875,
+ "frr_valid_rejected": 0.0333,
+ "far_forgery_accepted": 0.7917,
+ "auc": 0.7758,
+ "eer": 0.2708,
+ "eer_threshold": 0.78,
+ "pred_genuine_rate": 0.8792,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.5375,
+   0.6667
+  ],
+  "frr_valid_rejected": [
+   0.0083,
+   0.0583
+  ],
+  "far_forgery_accepted": [
+   0.6167,
+   0.9
+  ],
+  "auc": [
+   0.7205,
+   0.833
+  ],
+  "eer": [
+   0.2167,
+   0.3375
+  ]
+ }
+}

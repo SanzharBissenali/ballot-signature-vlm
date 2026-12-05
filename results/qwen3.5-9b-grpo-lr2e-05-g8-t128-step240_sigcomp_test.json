@@ -1,0 +1,76 @@
+{
+ "tag": "qwen3.5-9b-grpo-lr2e-05-g8-t128-step240",
+ "split": "sigcomp_test",
+ "model": "Qwen/Qwen3.5-9B",
+ "adapter": "runs/qwen3.5-9b-grpo-lr2e-05-g8-t128/step240",
+ "reasoning": true,
+ "max_new": 128,
+ "mean_completion_tokens": 66.8,
+ "share_answered": 1.0,
+ "mean_answer_mass": 0.9998,
+ "seconds_per_pair": 21.423,
+ "n_pairs": 384,
+ "threshold": 0.5,
+ "accuracy": 0.8073,
+ "frr_valid_rejected": 0.0625,
+ "far_forgery_accepted": 0.3229,
+ "auc": 0.8783,
+ "eer": 0.1953,
+ "eer_threshold": 0.9999,
+ "pred_genuine_rate": 0.6302,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.7473,
+   0.8579
+  ],
+  "frr_valid_rejected": [
+   0.0208,
+   0.1094
+  ],
+  "far_forgery_accepted": [
+   0.2059,
+   0.462
+  ],
+  "auc": [
+   0.8164,
+   0.9321
+  ],
+  "eer": [
+   0.1402,
+   0.2578
+  ]
+ },
+ "at_val_eer_threshold": {
+  "n_pairs": 384,
+  "threshold": 0.9876,
+  "accuracy": 0.8073,
+  "frr_valid_rejected": 0.0729,
+  "far_forgery_accepted": 0.3125,
+  "auc": 0.8783,
+  "eer": 0.1953,
+  "eer_threshold": 0.9999,
+  "pred_genuine_rate": 0.6198,
+  "ci95_writer_bootstrap": {
+   "accuracy": [
+    0.7499,
+    0.8599
+   ],
+   "frr_valid_rejected": [
+    0.026,
+    0.125
+   ],
+   "far_forgery_accepted": [
+    0.1944,
+    0.4531
+   ],
+   "auc": [
+    0.8164,
+    0.9321
+   ],
+   "eer": [
+    0.1402,
+    0.2578
+   ]
+  }
+ }
+}

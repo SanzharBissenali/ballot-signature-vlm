@@ -1,0 +1,72 @@
+{
+ "tag": "qwen3.5-9b-zeroshot",
+ "split": "sigcomp",
+ "model": "Qwen/Qwen3.5-9B",
+ "adapter": null,
+ "mean_answer_mass": 0.4812,
+ "seconds_per_pair": 0.95,
+ "n_pairs": 1287,
+ "threshold": 0.5,
+ "accuracy": 0.519,
+ "frr_valid_rejected": 0.9352,
+ "far_forgery_accepted": 0.0203,
+ "auc": 0.6859,
+ "eer": 0.3628,
+ "eer_threshold": 0.2463,
+ "pred_genuine_rate": 0.0427,
+ "ci95_writer_bootstrap": {
+  "accuracy": [
+   0.5,
+   0.5398
+  ],
+  "frr_valid_rejected": [
+   0.8889,
+   0.9723
+  ],
+  "far_forgery_accepted": [
+   0.0016,
+   0.0496
+  ],
+  "auc": [
+   0.6527,
+   0.7232
+  ],
+  "eer": [
+   0.3308,
+   0.4044
+  ]
+ },
+ "at_val_eer_threshold": {
+  "n_pairs": 1287,
+  "threshold": 0.3782,
+  "accuracy": 0.5711,
+  "frr_valid_rejected": 0.7593,
+  "far_forgery_accepted": 0.0939,
+  "auc": 0.6859,
+  "eer": 0.3628,
+  "eer_threshold": 0.2463,
+  "pred_genuine_rate": 0.1678,
+  "ci95_writer_bootstrap": {
+   "accuracy": [
+    0.5424,
+    0.6005
+   ],
+   "frr_valid_rejected": [
+    0.679,
+    0.8318
+   ],
+   "far_forgery_accepted": [
+    0.0437,
+    0.1529
+   ],
+   "auc": [
+    0.6527,
+    0.7232
+   ],
+   "eer": [
+    0.3308,
+    0.4044
+   ]
+  }
+ }
+}

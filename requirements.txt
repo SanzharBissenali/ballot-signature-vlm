@@ -1,0 +1,18 @@
+# Model side
+torch>=2.6
+torchvision
+transformers>=5.8          # Qwen3.5 / Qwen3.8 (model_type qwen3_5)
+accelerate
+peft>=0.17
+# Optional fast kernels for Qwen3.5's Gated DeltaNet layers (pure-torch fallback otherwise):
+#   flash-linear-attention causal-conv1d
+
+# Task, metrics, data prep
+pillow
+numpy
+scikit-learn
+tqdm
+opencv-python-headless     # src/prepare_class.py
+
+# API baselines (Claude runs through the `claude` CLI, no package needed)
+openai>=3.0
